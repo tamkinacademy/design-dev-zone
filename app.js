@@ -26,6 +26,7 @@ $("#cfilters").onclick = e => {
   $("#cfilters .on").classList.remove("on"); e.target.classList.add("on"); cfilter = e.target.dataset.c; drawCourses();
 };
 $("#courseList").onclick = e => {
+  if (e.target.classList.contains("banner")) { $("#zoom img").src = e.target.src; $("#zoom").showModal(); return; }
   const name = e.target.dataset.course; if (!name) return;
   const sel = $("[name=package]");
   sel.add(new Option(name, name)); sel.value = name;
