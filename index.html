@@ -7,7 +7,13 @@
 <meta name="description" content="প্রফেশনাল গ্রাফিক্স ডিজাইন, ওয়েবসাইট ও অ্যাপ ডেভেলপমেন্ট">
 <link rel="icon" href="icon.png">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&family=Poppins:wght@800&display=swap">
-<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="style.css?v=3">
+<style>
+/* ছবি যেন কখনো না কাটে */
+.banner,figure img{width:100%!important;height:auto!important;max-height:460px!important;aspect-ratio:auto!important;object-fit:contain!important;background:#02060f;display:block;cursor:zoom-in}
+.banner{border-radius:12px;margin-bottom:12px}
+.grid{align-items:start}
+</style>
 </head>
 <body>
 <header>
@@ -91,6 +97,6 @@
 <footer><p id="links"></p><p>© <span id="year"></span> Design &amp; Dev Zone · <a href="admin.html">অ্যাডমিন</a></p></footer>
 <a class="fab" id="wa" target="_blank" hidden>WhatsApp</a>
 <dialog id="zoom"><img alt=""></dialog>
-<script type="module" src="app.js"></script>
+<script type="module" src="app.js?v=3"></script>
 </body>
 </html>
