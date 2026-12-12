@@ -1,9 +1,9 @@
 // ১) Firebase থেকে পাওয়া তথ্য এখানে বসান (SETUP.txt দেখুন)
 export const firebaseConfig = {
-  apiKey: "",
-  authDomain: "",
-  projectId: "",
-  appId: "",
+  apiKey: "AIzaSyChBYYoxgZ-PQKjArBnimzcW6QA6-crq-I",
+  authDomain: "design-dev-zone.firebaseapp.com",
+  projectId: "design-dev-zone",
+  appId: "1:329535435691:web:b368491b2579e0bd8bd8ee",
 };
 
 // ২) যোগাযোগ (অ্যাডমিন প্যানেলের "সেটিংস" থেকেও বদলানো যায়)
