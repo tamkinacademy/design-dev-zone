@@ -1,0 +1,60 @@
+:root{--bg:#050a17;--bg2:#0a1226;--card:#0e1830;--line:#1d2c52;--blue:#0a6cff;--sky:#25c2ff;--text:#eaf1ff;--mute:#93a5cc}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Hind Siliguri',sans-serif;background:var(--bg);color:var(--text);line-height:1.6;overflow-x:hidden}
+a{color:var(--sky);text-decoration:none}
+[hidden]{display:none!important}
+header{position:sticky;top:0;z-index:9;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:6px;padding:12px 5%;background:#050a17e6;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+header img{height:34px;display:block}
+nav{display:flex;gap:16px;flex-wrap:wrap}
+nav a{color:var(--text);font-weight:500}
+nav a:hover{color:var(--sky)}
+section{padding:70px 5%;scroll-margin-top:60px}
+.alt{background:var(--bg2)}
+.center,section>h2,section>.sub{text-align:center}
+.hero{text-align:center;padding:90px 5%;background:radial-gradient(900px 500px at 80% 0,#0a6cff40,transparent 70%),radial-gradient(700px 400px at 0 100%,#25c2ff26,transparent 70%)}
+.hero img{width:min(170px,45%);filter:drop-shadow(0 0 30px #0a6cff99)}
+h1{font:800 clamp(2rem,7vw,4rem)/1.2 Poppins,sans-serif;margin:18px 0}
+h1 span{background:linear-gradient(90deg,var(--blue),var(--sky));-webkit-background-clip:text;background-clip:text;color:transparent}
+h2{font-size:2rem;margin-bottom:8px}
+.sub{color:var(--mute);margin-bottom:34px}
+.btn{display:inline-block;font:700 1rem 'Hind Siliguri',sans-serif;cursor:pointer;margin:8px 4px;padding:11px 26px;border-radius:12px;border:1px solid transparent;background:linear-gradient(135deg,var(--blue),var(--sky));color:#fff;transition:transform .2s,box-shadow .2s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 10px 26px #0a6cff66}
+.btn.ghost{background:none;border-color:var(--line);color:var(--text)}
+.btn.small{padding:5px 14px;font-size:.9rem}
+.grid{display:grid;gap:20px;grid-template-columns:repeat(auto-fit,minmax(min(270px,100%),1fr));max-width:1100px;margin:0 auto}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:26px;transition:border-color .25s,transform .25s}
+.card:hover{border-color:var(--blue);transform:translateY(-4px)}
+.card i{font-size:2.3rem;font-style:normal}
+.card p,.card li{color:var(--mute)}
+.card ul{list-style:none;margin:10px 0 14px}
+.card li:before{content:"✓ ";color:var(--sky)}
+.price{font-size:1.6rem;font-weight:700;color:var(--sky)}
+.filters{text-align:center;margin-bottom:26px}
+.filters button{font:500 1rem 'Hind Siliguri',sans-serif;margin:4px;padding:7px 20px;border-radius:30px;border:1px solid var(--line);background:none;color:var(--text);cursor:pointer}
+.filters button.on{background:var(--blue);border-color:var(--blue)}
+figure{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden}
+figure img{width:100%;height:220px;object-fit:contain;background:#02060f;display:block;cursor:zoom-in}
+figcaption{padding:14px;font-weight:700;display:flex;justify-content:space-between;align-items:center;gap:8px}
+form{max-width:560px;margin:0 auto;display:grid;gap:12px;text-align:left}
+input,select,textarea{width:100%;font:1rem 'Hind Siliguri',sans-serif;padding:12px 14px;border-radius:12px;border:1px solid var(--line);background:#081022;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid var(--blue)}
+.hp{position:absolute;left:-9999px}
+.note{text-align:center;min-height:1.6em;color:var(--sky)}
+details{max-width:760px;margin:0 auto 12px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 18px}
+summary{cursor:pointer;font-weight:700}
+details p{color:var(--mute);margin-top:8px}
+dialog{margin:auto;border:0;background:none;max-width:95vw}
+dialog img{max-width:92vw;max-height:88vh;display:block;border-radius:12px}
+dialog::backdrop{background:#000d}
+.fab{position:fixed;right:18px;bottom:18px;z-index:8;background:#1faf55;color:#fff;padding:12px 18px;border-radius:30px;font-weight:700}
+footer{text-align:center;padding:26px;color:var(--mute);border-top:1px solid var(--line)}
+footer a{margin:0 8px}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px}
+.row select{width:auto}
+.list{max-width:800px;margin:0 auto;display:grid;gap:14px}
+.pre{white-space:pre-wrap;overflow-wrap:anywhere}
+#panel{padding-top:24px}
+#stats{grid-template-columns:repeat(auto-fit,minmax(95px,1fr));gap:10px;margin-bottom:12px}
+#stats .card{padding:10px 6px}
+.banner{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:12px;margin-bottom:12px;display:block}
