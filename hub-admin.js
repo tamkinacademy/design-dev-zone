@@ -79,7 +79,7 @@ document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
   if (curTab === "month") { if (!$("#mSel").value) $("#mSel").value = new Date().toISOString().slice(0, 7); drawMonth(); }
 });
 $("#mSel").onchange = drawMonth;
-$("#pubBal").onclick = () => run(async () => {
+if ($("#pubBal")) $("#pubBal").onclick = () => run(async () => {
   const R = calc();
   for (const a of data.authors) {
     const x = R[a.id], mine = data.subs.filter(s => s.code === a.code), n = st => mine.filter(s => s.status === st).length;
@@ -133,4 +133,4 @@ if (!(await init(true))) {
     }, () => say("অনুমতি নেই। Firebase Rules-এ নতুন নিয়ম বসেছে কিনা দেখুন।")));
     F.getDoc(F.doc(db, "hub_settings", "main")).then(s => { if (s.exists()) S = { ...S, ...s.data() }; for (const k in S) if ($("#setForm").elements[k]) $("#setForm").elements[k].value = S[k]; draw(); });
   });
-}।
+}
