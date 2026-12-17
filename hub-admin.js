@@ -79,6 +79,13 @@ document.querySelectorAll(".filters button").forEach(b => b.onclick = () => {
   if (curTab === "month") { if (!$("#mSel").value) $("#mSel").value = new Date().toISOString().slice(0, 7); drawMonth(); }
 });
 $("#mSel").onchange = drawMonth;
+$("#pubBal").onclick = () => run(async () => {
+  const R = calc();
+  for (const a of data.authors) {
+    const x = R[a.id], mine = data.subs.filter(s => s.code === a.code), n = st => mine.filter(s => s.status === st).length;
+    await F.setDoc(F.doc(db, "hub_balances", a.code), { name: a.name, views: x.views, posts: x.posts, earn: Math.round(x.earn), bonus: Math.round(x.bonus), paid: Math.round(x.paid), bal: Math.round(x.bal), min: S.min, pending: n("pending"), approved: n("approved"), rejected: n("rejected"), subs: mine.slice(0, 15).map(s => `${s.title} — ${stl[s.status]}${s.reason ? " (" + s.reason + ")" : ""}`), updatedAt: F.serverTimestamp() });
+  }
+}, "সব লেখকের হিসাব প্রকাশ হয়েছে ✅");
 $("#mSave").onclick = () => { const id = $("#mSel").value; if (!id) return say("আগে মাস বাছুন"); run(() => F.setDoc(F.doc(db, C.months, id), { income: +$("#mInc").value || 0, rows: collectMonth() }), "মাসের হিসাব সেভ হয়েছে ✅"); };
 $("#mLead").onclick = () => {
   const id = $("#mSel").value, rows = collectMonth(); if (!id) return say("আগে মাস বাছুন");
@@ -126,4 +133,4 @@ if (!(await init(true))) {
     }, () => say("অনুমতি নেই। Firebase Rules-এ নতুন নিয়ম বসেছে কিনা দেখুন।")));
     F.getDoc(F.doc(db, "hub_settings", "main")).then(s => { if (s.exists()) S = { ...S, ...s.data() }; for (const k in S) if ($("#setForm").elements[k]) $("#setForm").elements[k].value = S[k]; draw(); });
   });
-}
+}।
