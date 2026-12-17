@@ -1,0 +1,83 @@
+<!doctype html><html lang="bn"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex,nofollow">
+<title>ক্রিয়েটর হাব অ্যাডমিন</title><link rel="icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="style.css">
+<style>table{width:100%;border-collapse:collapse;font-size:.95rem}td,th{padding:8px 6px;border-bottom:1px solid #1b2a44;text-align:left}td input{width:90px}.sc{overflow-x:auto}.ok{color:#19f0c0}.warn{color:#ffd23d}</style></head>
+<body>
+<header><a href="index.html"><img src="logo-white.png" alt="সাইট"></a><button class="btn ghost small" id="out" hidden>লগআউট</button></header>
+
+<section id="login">
+  <h2>ক্রিয়েটর হাব লগইন</h2><p class="sub" id="loginNote">শুধু পরিচালক ও এডমিনের জন্য</p>
+  <form id="loginForm"><input name="email" type="email" placeholder="ইমেইল" required><input name="password" type="password" placeholder="পাসওয়ার্ড" required><button class="btn">লগইন</button></form>
+</section>
+
+<section id="panel" hidden>
+  <div class="grid" id="stats"></div>
+  <p class="note" id="msg"></p>
+  <div class="filters"><button data-t="subs" class="on">জমা পোস্ট</button><button data-t="apps">আবেদন</button><button data-t="authors">লেখক</button><button data-t="month">মাসিক হিসাব</button><button data-t="pay">পেমেন্ট</button><button data-t="courses">কোর্স</button><button data-t="notices">ঘোষণা</button><button data-t="settings">নিয়ম</button></div>
+
+  <div class="tab list" id="subs"><div id="subList"></div></div>
+  <div class="tab list" id="apps" hidden><div id="appList"></div></div>
+
+  <div class="tab" id="authors" hidden>
+    <form id="authForm">
+      <input type="hidden" name="id">
+      <input name="name" placeholder="লেখকের নাম" required maxlength="80">
+      <input name="fb" placeholder="Facebook প্রোফাইল লিংক (ঐচ্ছিক)" maxlength="200">
+      <select name="method"><option>bKash</option><option>Nagad</option><option>Rocket</option></select>
+      <input name="phone" placeholder="পেমেন্ট নম্বর" required maxlength="20">
+      <input name="refBy" placeholder="রেফারেল কোড (যদি কেউ রেফার করে থাকে)" maxlength="20">
+      <select name="status"><option value="active">সক্রিয়</option><option value="off">বন্ধ</option></select>
+      <button class="btn">সেভ করুন</button>
+    </form>
+    <div class="list" id="authList"></div>
+  </div>
+
+  <div class="tab" id="month" hidden>
+    <div class="row"><label>মাস <input type="month" id="mSel"></label><label>মোট বিজ্ঞাপন আয় (৳) <input type="number" id="mInc" min="0" step="any"></label></div>
+    <div class="sc"><table id="mTable"></table></div>
+    <div class="row"><button class="btn" id="mSave">হিসাব সেভ করুন</button><button class="btn ghost" id="mLead">লিডারবোর্ড প্রকাশ করুন</button></div>
+    <p class="note">ব্লগারের Stats থেকে মাসের শেষে প্রতি লেখকের পোস্টের ভিউ ও অনুমোদিত পোস্ট সংখ্যা বসান।</p>
+  </div>
+
+  <div class="tab" id="pay" hidden>
+    <div class="sc"><table id="pTable"></table></div>
+    <h3>পেমেন্টের ইতিহাস</h3><div class="list" id="pHist"></div>
+  </div>
+
+  <div class="tab" id="courses" hidden>
+    <form id="courseForm">
+      <input name="title" placeholder="কোর্সের নাম" required maxlength="100">
+      <select name="type"><option value="free">ফ্রি</option><option value="paid">পেইড</option></select>
+      <input name="price" placeholder="দাম (পেইড হলে)" maxlength="30">
+      <input name="date" placeholder="শুরুর তারিখ" maxlength="40">
+      <input name="desc" placeholder="ছোট বিবরণ" maxlength="300">
+      <input name="link" placeholder="ফ্রি কোর্সের লিংক (পেইডে দেবেন না)" maxlength="300">
+      <label>ব্যানার (পুরো দেখা যাবে) <input type="file" name="file" accept="image/*" required></label>
+      <button class="btn">কোর্স যোগ করুন</button>
+    </form>
+    <div class="list" id="courseList"></div>
+  </div>
+
+  <div class="tab" id="notices" hidden>
+    <form id="noticeForm">
+      <input name="text" placeholder="ঘোষণা লিখুন" required maxlength="300">
+      <input name="link" placeholder="লিংক (ঐচ্ছিক)" maxlength="300">
+      <button class="btn">ঘোষণা দিন</button>
+    </form>
+    <div class="list" id="noticeList"></div>
+  </div>
+
+  <div class="tab" id="settings" hidden>
+    <form id="setForm">
+      <label>লেখকদের ভাগ (%) <input name="share" type="number" min="0" max="100" required></label>
+      <label>ন্যূনতম পেমেন্ট (৳) <input name="min" type="number" min="0" required></label>
+      <label>রেফারেল বোনাস (৳, ০ = বন্ধ) <input name="bonus" type="number" min="0" required></label>
+      <label>বোনাসের জন্য ন্যূনতম ভিউ <input name="bonusViews" type="number" min="0" required></label>
+      <label>বোনাসের জন্য ন্যূনতম পোস্ট <input name="bonusPosts" type="number" min="0" required></label>
+      <button class="btn">সেভ করুন</button>
+    </form>
+  </div>
+</section>
+<script type="module" src="hub-admin.js"></script>
+</body></html>
